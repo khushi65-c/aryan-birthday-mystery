@@ -1,0 +1,121 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The 24 Seals | A Birthday Mystery</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#101827;color:#f4e8cf;font-family:Georgia,serif;text-align:center;padding:24px 14px}
+main{max-width:650px;margin:auto;border:1px solid #b99a60;padding:28px 20px;background:#182337;border-radius:12px}
+h1{color:#d8b878;font-size:32px}
+h2{color:#d8b878}
+p{line-height:1.7}
+small{color:#c5b99f}
+input{width:100%;padding:14px;margin:12px 0;background:#f4e8cf;border:0;border-radius:5px;font-size:16px}
+button{padding:13px 22px;background:#b99a60;color:#101827;border:0;border-radius:5px;font-weight:bold;cursor:pointer}
+.seal{border:1px solid #8d744c;padding:18px;margin:18px 0;border-radius:8px}
+#reward{color:#f5d58e;white-space:pre-line}
+.locked{opacity:.55}
+</style>
+</head>
+<body>
+<main>
+<small>✦ A PRIVATE BIRTHDAY QUEST ✦</small>
+<h1>The 24 Seals</h1>
+<p>Some gifts are not found.<br>They are discovered, one clue at a time.</p>
+<div class="seal">
+<h2 id="roundTitle">The First Seal</h2>
+<p id="status">Loading your mystery...</p>
+<p id="clue"></p>
+<input id="answer" placeholder="Enter your answer..." autocomplete="off">
+<button onclick="checkAnswer()">Unlock the seal</button>
+<p id="feedback"></p>
+<h3 id="reward"></h3>
+</div>
+<p id="progress"></p>
+<small>✦ Made especially for you ✦</small>
+</main>
+<script>
+const start = new Date("2026-12-14T00:00:00+05:30");
+
+const rounds = [
+["I have strings but cannot speak. What am I?","guitar","A little musical note for your birthday. 🎸"],
+["I have pages but I am not a website.","book","May your next chapter be beautiful. 📖"],
+["I am made at home and can be delicious.","cooking","A chef's salute to you! 🍳"],
+["I am cold, sweet and loved in a cup.","coffee","One virtual coffee, on me. ☕"],
+["I have no wings, yet I can take you far.","dream","Never stop dreaming. ✨"],
+["I can be written but not spoken.","poetry","A little poem is waiting in your birthday collection. 📝"],
+["I have hands but cannot clap.","clock","Time is giving you another reason to celebrate. ⏳"],
+["I shine at night but am not a lamp.","moon","A moonlit wish for you. 🌙"],
+["I have keys but open no doors.","piano","A little melody just for you. 🎹"],
+["I can be cracked, told and shared.","joke","Your official permission to be extra silly today. 😂"],
+["I am full of memories but have no brain.","photograph","A memory deserves a special place. 📸"],
+["I am a journey made without moving.","story","A new story begins with every birthday. 📚"],
+["I get better when shared with friends.","laughter","Keep laughing, always. 💛"],
+["I am a treasure that costs nothing.","friendship","A reminder that good people are priceless. 🤍"],
+["I can be spicy, tangy and irresistible.","chaat","A virtual plate of your favourite chatpata treat. 🌶️"],
+["I appear after rain and carry many colours.","rainbow","Wishing you colourful days ahead. 🌈"],
+["I am a place where imagination lives.","library","Your imaginary library card is ready. 📚"],
+["I can be heard but not held.","music","A song is waiting in your birthday playlist. 🎶"],
+["I am the opposite of being awake.","sleep","Your number one favourite deserves a crown. 👑"],
+["I have a beginning, middle and end.","book","A little literary birthday wish. 📜"],
+["I can make an ordinary day memorable.","kindness","Never lose that lovely quality. 🌻"],
+["I am a gift you give yourself every morning.","hope","May every morning bring something good. ☀️"],
+["I am celebrated once every year.","birthday","One step closer to your birthday treasure. 🎂"],
+["I am the final piece of this mystery.","treasure","The last seal is yours. Your grand birthday surprise awaits at midnight! 🔐"]
+];
+
+function currentRound(){
+ return Math.floor((Date.now()-start.getTime())/3600000);
+}
+function render(){
+ const n=currentRound();
+ const progress=document.getElementById("progress");
+ if(n<0){
+  document.getElementById("status").textContent="The first seal opens on 14 December at midnight.";
+  document.getElementById("clue").textContent="Come back when the clock strikes twelve.";
+  document.getElementById("answer").style.display="none";
+  return;
+ }
+ if(n>=24){
+  document.getElementById("roundTitle").textContent="The Grand Treasure";
+  document.getElementById("status").textContent="All 24 seals have been opened.";
+  document.getElementById("clue").textContent="Happy Birthday! 🎂";
+  document.getElementById("answer").style.display="none";
+  document.getElementById("reward").textContent="Your final gift: a heartfelt letter, a digital scrapbook and a collection of poetry — made especially for you. ❤️";
+  return;
+ }
+ const r=rounds[n];
+ document.getElementById("roundTitle").textContent="Seal "+(n+1)+" of 24";
+ document.getElementById("status").textContent="This seal is now unlocked.";
+ document.getElementById("clue").textContent=r[0];
+ progress.textContent="Seals available: "+(n+1)+" / 24";
+ const solved=localStorage.getItem("seal"+n);
+ if(solved){
+  document.getElementById("answer").style.display="none";
+  document.getElementById("feedback").textContent="Seal already opened!";
+  document.getElementById("reward").textContent=r[2];
+ }else{
+  document.getElementById("answer").style.display="block";
+ }
+}
+function checkAnswer(){
+ const n=currentRound();
+ if(n<0||n>=24)return;
+ const guess=document.getElementById("answer").value.trim().toLowerCase();
+ if(guess===rounds[n][1]){
+  localStorage.setItem("seal"+n,"yes");
+  document.getElementById("feedback").textContent="Correct! Seal unlocked. ✨";
+  document.getElementById("reward").textContent=rounds[n][2];
+  document.getElementById("answer").style.display="none";
+ }else{
+  document.getElementById("feedback").textContent="Not quite! Think again. 🔎";
+ }
+}
+render();
+setInterval(render,30000);
+</script>
+</body>
+</html>
