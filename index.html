@@ -4,39 +4,229 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>The 24 Seals | A Birthday Mystery</title>
+<title>The 24 Seals | Aryan's Birthday Mystery</title>
 <style>
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap');
+
+:root{
+ --navy:#101827;
+ --deep:#0a111d;
+ --gold:#c9a96e;
+ --light:#f0dfbd;
+ --muted:#b7a989;
+}
 *{box-sizing:border-box}
-body{margin:0;background:#101827;color:#f4e8cf;font-family:Georgia,serif;text-align:center;padding:24px 14px}
-main{max-width:650px;margin:auto;border:1px solid #b99a60;padding:28px 20px;background:#182337;border-radius:12px}
-h1{color:#d8b878;font-size:32px}
-h2{color:#d8b878}
-p{line-height:1.7}
-small{color:#c5b99f}
-input{width:100%;padding:14px;margin:12px 0;background:#f4e8cf;border:0;border-radius:5px;font-size:16px}
-button{padding:13px 22px;background:#b99a60;color:#101827;border:0;border-radius:5px;font-weight:bold;cursor:pointer}
-.seal{border:1px solid #8d744c;padding:18px;margin:18px 0;border-radius:8px}
-#reward{color:#f5d58e;white-space:pre-line}
-.locked{opacity:.55}
+body{
+ margin:0;
+ min-height:100vh;
+ color:var(--light);
+ background:
+ radial-gradient(ellipse at top,#29334a 0%,#111a29 48%,#080e18 100%);
+ font-family:'Cormorant Garamond',Georgia,serif;
+ text-align:center;
+ padding:25px 14px 45px;
+}
+main{max-width:760px;margin:auto}
+.frame{
+ position:relative;
+ border:1px solid var(--gold);
+ outline:1px solid #8b7045;
+ outline-offset:5px;
+ padding:30px 20px;
+ background:linear-gradient(145deg,rgba(35,47,67,.96),rgba(12,20,32,.98));
+ box-shadow:0 20px 70px #0009;
+}
+.frame:before,.frame:after{
+ content:"✦";
+ position:absolute;
+ color:var(--gold);
+ font-size:25px;
+ top:8px;
+}
+.frame:before{left:12px}
+.frame:after{right:12px}
+.eyebrow{
+ font-family:Cinzel,serif;
+ color:var(--gold);
+ font-size:10px;
+ letter-spacing:4px;
+}
+h1{
+ font-family:Cinzel,serif;
+ font-size:clamp(28px,7vw,48px);
+ color:#e3c58f;
+ font-weight:500;
+ letter-spacing:3px;
+ margin:22px 0 8px;
+ text-shadow:0 2px 18px #c9a96e33;
+}
+.subtitle{
+ font-size:23px;
+ font-style:italic;
+ color:#e8d9bd;
+ margin:8px 0 22px;
+}
+.ornament{color:var(--gold);letter-spacing:8px;margin:20px}
+.intro{
+ max-width:490px;
+ margin:0 auto;
+ color:#c9bea7;
+ font-size:19px;
+ line-height:1.55;
+}
+.name{
+ color:var(--gold);
+ font-family:Cinzel,serif;
+ font-size:14px;
+ letter-spacing:3px;
+ margin-top:24px;
+}
+.section-title{
+ font-family:Cinzel,serif;
+ font-size:17px;
+ color:var(--gold);
+ letter-spacing:2px;
+ margin:32px 0 15px;
+}
+.seals{
+ display:grid;
+ grid-template-columns:repeat(4,1fr);
+ gap:10px;
+ max-width:580px;
+ margin:0 auto;
+}
+.seal{
+ min-height:85px;
+ border:1px solid #78613f;
+ background:linear-gradient(145deg,#273248,#111b2b);
+ color:#d5b779;
+ cursor:pointer;
+ padding:10px 3px;
+ font-family:Cinzel,serif;
+ transition:.2s;
+}
+.seal:hover:not(:disabled){
+ background:#39445a;
+ transform:translateY(-3px);
+ box-shadow:0 5px 20px #c9a96e33;
+}
+.seal:disabled{opacity:.36;cursor:not-allowed}
+.seal .symbol{display:block;font-size:25px;margin-bottom:5px}
+.seal .number{font-size:10px;letter-spacing:1px}
+.seal.done{border-color:#c9a96e;background:#3a3428}
+.panel{
+ border:1px solid #9b7b4b;
+ background:#0c1523;
+ padding:24px 17px;
+ margin:25px auto 0;
+ max-width:570px;
+}
+.panel h2{
+ font-family:Cinzel,serif;
+ color:#dfbd7d;
+ font-size:20px;
+ font-weight:500;
+}
+#clue{
+ font-size:22px;
+ line-height:1.5;
+ color:#f0e4ce;
+}
+input{
+ width:100%;
+ max-width:390px;
+ padding:14px;
+ margin:12px auto;
+ display:block;
+ background:#eaddc2;
+ color:#182033;
+ border:1px solid #c9a96e;
+ font-family:Georgia,serif;
+ font-size:16px;
+ text-align:center;
+}
+button.action{
+ background:linear-gradient(135deg,#e2c58e,#a7834b);
+ color:#141b27;
+ border:1px solid #f0d9a9;
+ padding:13px 24px;
+ font-family:Cinzel,serif;
+ font-size:11px;
+ letter-spacing:2px;
+ cursor:pointer;
+ margin:8px;
+}
+button.action:hover{filter:brightness(1.12)}
+#feedback{color:#e6c98e;font-size:18px}
+#reward{
+ color:#f0d7a2;
+ font-size:21px;
+ line-height:1.5;
+ white-space:pre-line;
+}
+#progress{color:#b9a986;font-size:15px;margin:20px}
+.footer{
+ color:#9e9077;
+ font-size:15px;
+ font-style:italic;
+ margin-top:30px;
+}
+.hidden{display:none}
+@media(max-width:420px){
+ .seals{grid-template-columns:repeat(3,1fr)}
+ .frame{padding:25px 12px}
+}
 </style>
 </head>
 <body>
 <main>
-<small>✦ A PRIVATE BIRTHDAY QUEST ✦</small>
-<h1>The 24 Seals</h1>
-<p>Some gifts are not found.<br>They are discovered, one clue at a time.</p>
-<div class="seal">
-<h2 id="roundTitle">The First Seal</h2>
-<p id="status">Loading your mystery...</p>
-<p id="clue"></p>
-<input id="answer" placeholder="Enter your answer..." autocomplete="off">
-<button onclick="checkAnswer()">Unlock the seal</button>
-<p id="feedback"></p>
-<h3 id="reward"></h3>
+<div class="frame">
+ <div class="eyebrow">A PRIVATE BIRTHDAY QUEST</div>
+ <h1>THE 24 SEALS</h1>
+ <div class="subtitle">A Mystery Awaits You, Aryan</div>
+ <div class="ornament">✧ ───── ✦ ───── ✧</div>
+ <p class="intro">
+  Twenty-four secrets. Twenty-four little discoveries.
+  One extraordinary birthday.<br>
+  Every seal holds a surprise. But first, you must solve its mystery.
+ </p>
+ <div class="name">PREPARED ESPECIALLY FOR YOU</div>
+ <div class="ornament">❖</div>
+
+ <div class="section-title">THE TREASURE CHAMBER</div>
+ <div class="seals" id="sealGrid"></div>
+ <p id="progress">Your journey is waiting to begin...</p>
+
+ <div class="panel" id="gamePanel">
+  <h2 id="roundTitle">THE FIRST SEAL</h2>
+  <p id="status">Your first mystery awaits.</p>
+  <div class="ornament">✦</div>
+  <p id="clue">The clock will reveal your first clue at midnight.</p>
+  <input id="answer" placeholder="Write your answer here..." autocomplete="off">
+  <button class="action" onclick="checkAnswer()">UNLOCK THE SEAL</button>
+  <p id="feedback"></p>
+  <p id="reward"></p>
+ </div>
+
+ <div class="panel hidden" id="finalPanel">
+  <div class="eyebrow">THE FINAL TREASURE</div>
+  <h2>HAPPY BIRTHDAY, ARYAN</h2>
+  <div class="ornament">✧ ❖ ✧</div>
+  <p id="finalMessage" style="font-size:23px;line-height:1.6">
+   Some people make ordinary moments memorable.
+   This little treasure is a collection of memories,
+   words and wishes made especially for you.
+  </p>
+  <p style="color:#d9bd86;font-size:22px">A letter. A scrapbook. A little poetry.</p>
+  <p style="font-style:italic">With lots of warmth, always. ❤️</p>
+ </div>
+ <div class="footer">
+  "Not every treasure is made of gold."
+  <br><br>✦ END OF THE FIRST CHAPTER ✦
+ </div>
 </div>
-<p id="progress"></p>
-<small>✦ Made especially for you ✦</small>
 </main>
+
 <script>
 const start = new Date("2026-12-14T00:00:00+05:30");
 
@@ -54,7 +244,7 @@ const rounds = [
 ["I am full of memories but have no brain.","photograph","A memory deserves a special place. 📸"],
 ["I am a journey made without moving.","story","A new story begins with every birthday. 📚"],
 ["I get better when shared with friends.","laughter","Keep laughing, always. 💛"],
-["I am a treasure that costs nothing.","friendship","A reminder that good people are priceless. 🤍"],
+["I am a treasure that costs nothing.","friendship","Good people are priceless. 🤍"],
 ["I can be spicy, tangy and irresistible.","chaat","A virtual plate of your favourite chatpata treat. 🌶️"],
 ["I appear after rain and carry many colours.","rainbow","Wishing you colourful days ahead. 🌈"],
 ["I am a place where imagination lives.","library","Your imaginary library card is ready. 📚"],
@@ -64,58 +254,79 @@ const rounds = [
 ["I can make an ordinary day memorable.","kindness","Never lose that lovely quality. 🌻"],
 ["I am a gift you give yourself every morning.","hope","May every morning bring something good. ☀️"],
 ["I am celebrated once every year.","birthday","One step closer to your birthday treasure. 🎂"],
-["I am the final piece of this mystery.","treasure","The last seal is yours. Your grand birthday surprise awaits at midnight! 🔐"]
+["I am the final piece of this mystery.","treasure","The final seal is yours. Your grand birthday surprise awaits! 🔐"]
 ];
 
-function currentRound(){
+let selected = -1;
+
+function getUnlocked(){
  return Math.floor((Date.now()-start.getTime())/3600000);
 }
-function render(){
- const n=currentRound();
- const progress=document.getElementById("progress");
- if(n<0){
-  document.getElementById("status").textContent="The first seal opens on 14 December at midnight.";
-  document.getElementById("clue").textContent="Come back when the clock strikes twelve.";
-  document.getElementById("answer").style.display="none";
-  return;
- }
- if(n>=24){
-  document.getElementById("roundTitle").textContent="The Grand Treasure";
-  document.getElementById("status").textContent="All 24 seals have been opened.";
-  document.getElementById("clue").textContent="Happy Birthday! 🎂";
-  document.getElementById("answer").style.display="none";
-  document.getElementById("reward").textContent="Your final gift: a heartfelt letter, a digital scrapbook and a collection of poetry — made especially for you. ❤️";
-  return;
- }
- const r=rounds[n];
- document.getElementById("roundTitle").textContent="Seal "+(n+1)+" of 24";
- document.getElementById("status").textContent="This seal is now unlocked.";
+function isSolved(i){
+ return localStorage.getItem("aryanSeal"+i)==="yes";
+}
+function drawGrid(){
+ const grid=document.getElementById("sealGrid");
+ grid.innerHTML="";
+ const unlocked=getUnlocked();
+ rounds.forEach((r,i)=>{
+  const b=document.createElement("button");
+  b.className="seal"+(isSolved(i)?" done":"");
+  b.disabled=i>unlocked||unlocked<0;
+  b.innerHTML='<span class="symbol">'+(isSolved(i)?"✦":i<=unlocked?"🔐":"♙")+'</span><span class="number">SEAL '+String(i+1).padStart(2,"0")+'</span>';
+  b.onclick=()=>selectRound(i);
+  grid.appendChild(b);
+ });
+ const count=rounds.filter((r,i)=>isSolved(i)).length;
+ document.getElementById("progress").textContent=
+  "TREASURES DISCOVERED: "+count+" / 24";
+}
+function selectRound(i){
+ const unlocked=getUnlocked();
+ if(i>unlocked||unlocked<0)return;
+ selected=i;
+ const r=rounds[i];
+ document.getElementById("roundTitle").textContent="SEAL "+(i+1)+" OF 24";
+ document.getElementById("status").textContent=isSolved(i)?"This seal has already been opened.":"A new mystery awaits you.";
  document.getElementById("clue").textContent=r[0];
- progress.textContent="Seals available: "+(n+1)+" / 24";
- const solved=localStorage.getItem("seal"+n);
- if(solved){
-  document.getElementById("answer").style.display="none";
-  document.getElementById("feedback").textContent="Seal already opened!";
-  document.getElementById("reward").textContent=r[2];
- }else{
-  document.getElementById("answer").style.display="block";
- }
+ document.getElementById("feedback").textContent="";
+ document.getElementById("reward").textContent=isSolved(i)?r[2]:"";
+ document.getElementById("answer").value="";
+ document.getElementById("answer").style.display=isSolved(i)?"none":"block";
 }
 function checkAnswer(){
- const n=currentRound();
- if(n<0||n>=24)return;
+ if(selected<0)return;
+ if(isSolved(selected)){
+  document.getElementById("feedback").textContent="This seal is already open.";
+  return;
+ }
  const guess=document.getElementById("answer").value.trim().toLowerCase();
- if(guess===rounds[n][1]){
-  localStorage.setItem("seal"+n,"yes");
-  document.getElementById("feedback").textContent="Correct! Seal unlocked. ✨";
-  document.getElementById("reward").textContent=rounds[n][2];
+ if(guess===rounds[selected][1]){
+  localStorage.setItem("aryanSeal"+selected,"yes");
+  document.getElementById("feedback").textContent="✦ CORRECT! THE SEAL IS OPEN. ✦";
+  document.getElementById("reward").textContent=rounds[selected][2];
   document.getElementById("answer").style.display="none";
+  drawGrid();
  }else{
-  document.getElementById("feedback").textContent="Not quite! Think again. 🔎";
+  document.getElementById("feedback").textContent="The seal remains closed. Try another answer. 🔎";
  }
 }
-render();
-setInterval(render,30000);
+function refresh(){
+ const unlocked=getUnlocked();
+ drawGrid();
+ if(unlocked<0){
+  document.getElementById("status").textContent="The first seal opens on 14 December at midnight.";
+  document.getElementById("clue").textContent="Return when the clock strikes twelve.";
+  document.getElementById("answer").style.display="none";
+ }else if(unlocked>=24){
+  document.getElementById("gamePanel").classList.add("hidden");
+  document.getElementById("finalPanel").classList.remove("hidden");
+ }else if(selected===-1||selected>unlocked){
+  selectRound(unlocked);
+ }
+}
+refresh();
+setInterval(refresh,30000);
 </script>
 </body>
 </html>
